@@ -1,58 +1,43 @@
 #!/bin/bash
 
-#This script use to manage your linux server
+#this script use to classify files by their extension
 
-echo
-echo
-while [ $? = 0 ]
-do
-echo "================================"
-echo
-echo "      LINUX ADMIN TOOLKIT       "
-echo
-echo "================================"
-echo
-echo
-echo "1) User Management"
-echo "2) File Organizer"
-echo "3) Backup Manager"
-echo "4) Service Manager"
-echo "5) Log Analyzer"
-echo "6) Exit"
-echo
-read -p "Choose your service: " no
-echo
-case $no in
-        1)
-          echo
-           ./user-managment.sh
-          echo
-                ;;
-        2)
-          echo
-           ./organizer.sh
-          echo
-                ;;
-        3)
-          echo
-           ./Backup.sh
-          echo
-                ;;
-        4)
-          echo
-           ./Services_manager.sh
-          echo
-                ;;
-        5)
-          echo
-           ./log_analyzer.sh
-          echo
-                ;;
-        6)
-          exit
-                ;;
-        *)
-          echo "Please enter number from 1 to 6"
-                ;;
-esac
-done
+read -p "Enter the Directory Path : " dir
+
+if [ -d "$dir" ]
+then
+ for file in "$dir"/*
+ do
+         if [ -f "$file" ]; then
+         filename=$(basename "$file")
+         extension="${filename##*.}"
+         case  "$extension" in
+             jpg | png)
+                mkdir -p "$dir"/Images
+                mv "$file" "$dir/Images/"
+                 ;;
+             mp4 )
+                mkdir -p "$dir"/Videos
+                mv "$file" "$dir/Videos/"
+                 ;;
+             pdf)
+                mkdir -p "$dir"/Documents
+                mv "$file" "$dir/Documents/"
+                 ;;
+             zip)
+                mkdir -p "$dir"/Archives
+                mv "$file" "$dir/Archives/"
+                 ;;
+             sh)
+                mkdir -p "$dir"/Scripts
+                mv "$file" "$dir/Scripts/"
+                 ;;
+             *)
+                continue
+                 ;;
+         esac
+         fi
+ done
+else
+        echo "Directory does not exist"
+fi
