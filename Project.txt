@@ -1,58 +1,92 @@
 #!/bin/bash
 
-#This script use to manage your linux server
+#This script use to manage users
 
-echo
-echo
 while [ $? = 0 ]
 do
-echo "================================"
+echo "===== User Manager ====="
+echo "1) Create User"
+echo "2) Delete User"
+echo "3) Change Password"
+echo "4) Add User to Group"
+echo "5) Show user Information"
+echo "6) List All Users"
+echo "7) Exit"
 echo
-echo "      LINUX ADMIN TOOLKIT       "
-echo
-echo "================================"
-echo
-echo
-echo "1) User Management"
-echo "2) File Organizer"
-echo "3) Backup Manager"
-echo "4) Service Manager"
-echo "5) Log Analyzer"
-echo "6) Exit"
-echo
-read -p "Choose your service: " no
-echo
-case $no in
+read -p "Enter the Number of service : " num
+case $num in
         1)
-          echo
-           ./user-managment.sh
-          echo
+             read -p "Enter the User Name: " name
+             echo
+             if id "$name" &>/dev/null
+             then
+               echo "User already exists"
+             else
+               sudo useradd "$name"
+             fi
+             echo
+             echo
                 ;;
         2)
-          echo
-           ./organizer.sh
-          echo
+             read -p "Enter the User Name: " name
+             read -p "Are you sure [y/n] : " yn
+             echo
+             case $yn in
+                     y | Y )
+               sudo userdel "$name"
+               ;;
+                     n | N )
+               break
+               ;;
+             esac
+             echo
+             echo
                 ;;
         3)
-          echo
-           ./Backup.sh
-          echo
+            read -p "Enter the User Name: " name
+             echo
+             if id "$name" &>/dev/null
+             then
+                     sudo passwd "$name"
+             else
+                     echo "User Not exists"
+             fi
+             echo
+             echo
                 ;;
         4)
-          echo
-           ./Services_manager.sh
-          echo
+             read -p "Enter the User Name: " name
+             read -p "Enter the Group Name: " group
+             echo
+             if id "$name" &>/dev/null
+             then
+                sudo usermod -aG $group $name
+             else
+                echo "User Not exists"
+             fi
+             echo
+             echo
                 ;;
         5)
-          echo
-           ./log_analyzer.sh
-          echo
+             read -p "Enter the User Name: " name
+             echo
+             id $name
+             echo
+             echo
                 ;;
         6)
-          exit
+             echo
+             cut -d: -f1 /etc/passwd
+             echo
+             echo
+                ;;
+        7)
+             exit
                 ;;
         *)
-          echo "Please enter number from 1 to 6"
+             echo "Please Enter Number From 1 to 7"
+             echo
+             echo
                 ;;
 esac
 done
