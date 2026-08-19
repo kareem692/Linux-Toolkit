@@ -1,58 +1,93 @@
 #!/bin/bash
 
-#This script use to manage your linux server
+#This script manage your services
 
-echo
-echo
 while [ $? = 0 ]
 do
-echo "================================"
+echo "===== Service Manager ====="
 echo
-echo "      LINUX ADMIN TOOLKIT       "
+echo "1) Start Service"
+echo "2) Stop Service"
+echo "3) Restart Service"
+echo "4) Check Status"
+echo "5) Enable Service"
+echo "6) Disable Service"
+echo "7) List Failed Services"
+echo "8) Exit"
 echo
-echo "================================"
+read -p "Choose from 1 to 8: " choose
 echo
-echo
-echo "1) User Management"
-echo "2) File Organizer"
-echo "3) Backup Manager"
-echo "4) Service Manager"
-echo "5) Log Analyzer"
-echo "6) Exit"
-echo
-read -p "Choose your service: " no
-echo
-case $no in
-        1)
-          echo
-           ./user-managment.sh
-          echo
-                ;;
-        2)
-          echo
-           ./organizer.sh
-          echo
-                ;;
-        3)
-          echo
-           ./Backup.sh
-          echo
-                ;;
-        4)
-          echo
-           ./Services_manager.sh
-          echo
-                ;;
-        5)
-          echo
-           ./log_analyzer.sh
-          echo
-                ;;
-        6)
-          exit
-                ;;
-        *)
-          echo "Please enter number from 1 to 6"
-                ;;
+case $choose in
+      1)
+              read -p "Enter the name of service: " service
+              echo
+              if systemctl cat "$service.service" &>/dev/null; then
+                sudo systemctl start "$service"
+              else
+                echo "Service does not exist"
+              fi
+              echo
+              ;;
+      2)
+              read -p "Enter the name of service: " service
+              echo
+              if systemctl cat "$service.service" &>/dev/null; then
+                sudo systemctl stop "$service"
+              else
+                echo "Service does not exist"
+              fi
+              echo
+              ;;
+      3)
+              read -p "Enter the name of service: " service
+              echo
+              if systemctl cat "$service.service" &>/dev/null; then
+                sudo systemctl restart "$service"
+              else
+                echo "Service does not exist"
+              fi
+              echo
+              ;;
+     4)
+              read -p "Enter the name of service: " service
+              echo
+              if systemctl cat "$service.service" &>/dev/null; then
+                sudo systemctl status "$service"
+              else
+                echo "Service does not exist"
+              fi
+              echo
+              ;;
+      5)
+              read -p "Enter the name of service: " service
+              echo
+              if systemctl cat "$service.service" &>/dev/null;then
+                sudo systemctl enable "$service"
+              else
+                echo "Service does not exist"
+              fi
+              echo
+              ;;
+      6)
+              read -p "Enter the name of service: " service
+              echo
+              if systemctl cat "$service.service" &>/dev/null;then
+                sudo systemctl disable "$service"
+              else
+                echo "Service does not exist"
+              fi
+              echo
+              ;;
+      7)
+                systemctl --failed --type=service
+              echo
+              ;;
+      8)
+              exit
+              ;;
+      *)
+              echo "Please Enter number from 1 to 8"
+              ;;
+
 esac
 done
